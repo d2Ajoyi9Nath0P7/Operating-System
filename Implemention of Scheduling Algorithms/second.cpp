@@ -11,7 +11,7 @@ int main()
     {
         cerr<<"Fork failed"<<endl;
     }
-    else if(pid == 0)//ap
+    else if(pid == 0)//parent process er child process create kora hoise
     {
         sleep(1);
         cout<<"Child process : "<<getpid()<<" | Parent process : "<<getppid()<<endl;

@@ -1,0 +1,1 @@
+{"name":"Local: Shortest Job First","url":"/home/ajoy/os_lab/week1/Shortest Job First.cpp","tests":[{"id":1790497890245,"input":"4\n1 2 1\n2 1 5\n3 4 1\n4 0 6\n5 2 3","output":""}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"/home/ajoy/os_lab/week1/Shortest Job First.cpp","group":"local","local":true}

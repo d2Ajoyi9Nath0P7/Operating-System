@@ -1,0 +1,97 @@
+//Shortest time e jey ache ore ageh chere dewa
+//Completion Time(CT) : Process finish time
+//Turn Around Time(TAT) : CT - AT
+//Waiting Time(WT) : TAT - BT
+#include<bits/stdc++.h>
+using namespace std;
+
+struct Process
+{
+    int id;
+    int arrival_time;     // first time process er jonno CPU request kora hoise
+    int burst_time;       // CPU er jonno process er execution time
+    int remaining_time;
+    int completion_time;  // process er execution sesh hoar time
+    int turn_around_time; // CT - AT
+    int waiting_time;     // TAT - BT
+    int response_time = -1;    // first time process gets CPU = first time it gets scheduled - arrival time
+    bool is_complete = false;
+};
+
+void printGanttChart(vector<Process>& p) 
+{
+    cout<<"==============Gantt Chart:==========================="<<endl;
+    cout << "|";
+    for (int i = 0; i < p.size(); i++)
+    {
+        cout << "  P" << p[i].id << "   |";
+    }
+    cout << "\n";
+   
+    cout << " ";
+    for (int i = 0; i < p.size(); i++)
+    {
+        cout << "---------";
+    }
+    cout << "-\n";
+    //start always form 0 time
+   cout << "\n\n====================================================\n";
+}
+
+int main()
+{
+    //preemptive algorithm
+    cout<<"SRTF Scheduling Algorithm"<<endl;
+
+    int n;
+    cout << "Enter total number of processes: ";
+    cin>>n;
+    vector<Process>p(n+1);
+    for(int i = 1 ; i <= n ; i++)
+    {
+        p[i].id = i + 1;
+        cout << "Enter Arrival Time and Burst Time for Process P" << p[i].id << ": ";
+        cin>>p[i].arrival_time>>p[i].burst_time;
+        p[i].remaining_time = p[i].burst_time;
+        p[i].response_time = -1;
+    }
+    int complete_count = 0;
+    int current_time = 0;
+    int min_rt = INT_MAX;
+    int index = -1;
+
+    while(complete_count < n)
+    {   
+        for(int i = 1 ; i <= n ; i++)
+        {
+            if(p[i].arrival_time <= current_time && p[i].is_complete == false)
+            {
+                if(min_rt > p[i].remaining_time)
+                {
+                    min_rt = p[i].remaining_time;
+                    index = i;
+                }
+                else if(min_rt == p[i].remaining_time)
+                {
+                    if(p[i].arrival_time < p[index].arrival_time)
+                    {
+                        index = i;
+                    }
+                }
+            }
+        }
+
+        if(index != -1)
+        {
+            p[index].remaining_time--;
+            current_time++;
+        }
+        else
+        {
+            if(p[index].response_time == -1)
+            {
+                p[index].response_time = current_time - p[index].arrival_time;
+            }
+        }
+    }
+}

@@ -4,7 +4,7 @@ int main()
 {
     cout<<"Process ID : "<<getpid()<<endl;
     cout<<"On terminal : "<<endl;
-    sleep(50);
+    sleep(0);
 
     cout<<"Prcess end"<<endl;
     return 0;
